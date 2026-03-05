@@ -1,0 +1,109 @@
+# ============================================================
+# Pylint Configuration for Beginner-Friendly AI/ML Project
+# Suitable for small-to-medium ML projects using:
+# numpy, pandas, sklearn, matplotlib, requests
+# Designed to be educational but not overly strict.
+# Target minimum score: ~8.0
+# ============================================================
+
+[MASTER]
+
+# Minimum Python version
+py-version=3.10
+
+# Ignore common experiment/output folders
+ignore=venv,onboarding_env,.venv,__pycache__,build,dist,.ipynb_checkpoints
+
+# Allow C extensions (used by numpy, etc.)
+extension-pkg-allow-list=numpy,pandas
+
+# Fail under score (target ~8.0 as requested)
+fail-under=8.0
+
+
+[MESSAGES CONTROL]
+
+# Disable overly strict or ML-unfriendly rules
+disable=
+    too-few-public-methods,      # ML models often wrap logic in simple classes
+    too-many-instance-attributes,# ML classes often store datasets, models, params
+    too-many-locals,             # Data processing functions can be long
+    too-many-arguments,          # Training functions often take many params
+    too-many-branches,           # Feature engineering can require branching
+    too-many-statements,         # Notebook-style experimentation
+    invalid-name,                # Allow short math variable names (x, y, df)
+    missing-module-docstring,    # Optional in early experimentation
+    missing-class-docstring,     # Reduce strictness for beginners
+    missing-function-docstring,  # Encourage later, not mandatory initially
+    line-too-long                # Handled separately in FORMAT section
+
+
+[FORMAT]
+
+# Allow slightly longer lines for data pipelines
+max-line-length=110
+
+# Allow single-line if statements (common in notebooks)
+single-line-if-stmt=yes
+
+
+[BASIC]
+
+# Allow common short ML variable names
+good-names=i,j,k,x,y,z,df,X,y_pred,y_true,ax
+
+# Require at least one character variable names
+bad-names=foo,bar,baz,tmp
+
+
+[DESIGN]
+
+# Relax design constraints for ML workflows
+max-args=10
+max-locals=25
+max-returns=6
+max-branches=15
+max-statements=75
+max-attributes=15
+min-public-methods=0
+
+
+[TYPECHECK]
+
+# Prevent false positives for dynamically generated ML attributes
+ignored-modules=numpy,pandas,matplotlib,sklearn
+
+
+[IMPORTS]
+
+# Keep good practices enabled
+# (Unused imports and import errors remain ACTIVE)
+# Prevent cyclic imports warning for small projects
+allow-wildcard-with-all=yes
+
+
+[LOGGING]
+
+# Enforce modern logging formatting
+logging-format-style=new
+
+
+[REPORTS]
+
+# Show score at the end
+score=yes
+
+# Output format
+output-format=text
+
+
+[SIMILARITIES]
+
+# Reduce noise for similar data-processing blocks
+min-similarity-lines=6
+
+
+[STRING]
+
+# Allow f-strings (recommended modern practice)
+check-str-concat-over-line-jumps=yes
